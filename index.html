@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innolux CVD PM Engineering Team</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f4f9;
+  color: #1c2b40;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg,#101d32,#173b62);
+  color: white;
+  padding: 28px 20px;
+  border-bottom: 4px solid #168bd2;
+}
+
+.header-content {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo {
+  background: white;
+  color: #0066a6;
+  padding: 13px 15px;
+  border-radius: 9px;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: -1px;
+}
+
+.header h1 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.header p {
+  color: #b9d0e9;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* MAIN CONTENT */
+.container {
+  max-width: 1100px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+.welcome {
+  margin-bottom: 28px;
+}
+
+.welcome h2 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: #718096;
+  font-size: 14px;
+}
+
+/* DASHBOARD GRID */
+.dashboard {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+/* MENU CARD */
+.menu-card {
+  background: white;
+  padding: 30px 24px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #1c2b40;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 5px 18px rgba(20,40,70,.06);
+  transition: .3s ease;
+  display: block;
+}
+
+.menu-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(20,40,70,.13);
+  border-color: #168bd2;
+}
+
+.icon {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.menu-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.menu-card p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.open {
+  display: inline-block;
+  margin-top: 22px;
+  color: #087bc1;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #8491a3;
+  font-size: 12px;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+  .header {
+    padding: 23px 15px;
+  }
+
+  .header h1 {
+    font-size: 19px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .container {
+    margin: 30px auto;
+  }
+
+  .welcome h2 {
+    font-size: 23px;
+  }
+
+  .menu-card {
+    padding: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-content">
+
+    <div class="logo">innolux</div>
+
+    <div>
+      <h1>CVD PM Engineering Team</h1>
+      <p>PREVENTIVE MAINTENANCE MANAGEMENT SYSTEM</p>
+    </div>
+
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="welcome">
+    <h2>Engineering Dashboard</h2>
+    <p>
+      Welcome to Innolux CVD PM Engineering Team.
+      Select a module below.
+    </p>
+  </div>
+
+  <div class="dashboard">
+
+    <!-- DAILY PM LIST -->
+    <a href="YOUR_DAILY_PM_LINK"
+       class="menu-card">
+
+      <div class="icon">📋</div>
+
+      <h3>Daily PM List</h3>
+
+      <p>
+        Access daily preventive maintenance
+        checklists and equipment records.
+      </p>
+
+      <span class="open">OPEN MODULE →</span>
+
+    </a>
+
+    <!-- SUMMARY REPORT -->
+    <a href="YOUR_SUMMARY_REPORT_LINK"
+       class="menu-card">
+
+      <div class="icon">📊</div>
+
+      <h3>Summary Report</h3>
+
+      <p>
+        View maintenance summaries,
+        performance reports and PM records.
+      </p>
+
+      <span class="open">OPEN MODULE →</span>
+
+    </a>
+
+    <!-- PARTS USAGE -->
+    <a href="YOUR_PARTS_USAGE_LINK"
+       class="menu-card">
+
+      <div class="icon">⚙️</div>
+
+      <h3>Parts Usage</h3>
+
+      <p>
+        Monitor spare parts consumption,
+        replacement history and usage records.
+      </p>
+
+      <span class="open">OPEN MODULE →</span>
+
+    </a>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  INNOLUX CVD PM ENGINEERING TEAM
+  <br><br>
+  © 2026 | Maintenance Management System
+</footer>
+
+</body>
+</html>
