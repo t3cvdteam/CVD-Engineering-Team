@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <title>Innolux CVD PM Team | Command Center</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --panel: #101d35;
+      --cyan: #35e7ff;
+      --blue: #398bff;
+      --purple: #a66bff;
+      --muted: #9bb0ca;
+      --line: rgba(53,231,255,.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #f4f8ff;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(30,115,210,.25), transparent 42%),
+        radial-gradient(ellipse at 90% 35%, rgba(132,55,210,.17), transparent 38%),
+        linear-gradient(145deg, #080d1b, #0a1428 55%, #070b16);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .15;
+      background-image: linear-gradient(rgba(65,170,255,.13) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(65,170,255,.13) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    .shell { width: min(1100px, calc(100% - 32px)); margin: auto; position: relative; }
+    header { padding: 24px 0 18px; border-bottom: 1px solid var(--line); }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:13px; }
+    .logo {
+      width:49px; height:49px; display:grid; place-items:center; border-radius:14px;
+      color:var(--cyan); font-weight:900; letter-spacing:-1px; font-size:16px;
+      border:1px solid var(--cyan); background:rgba(20,180,230,.1);
+      box-shadow:0 0 18px rgba(53,231,255,.25), inset 0 0 14px rgba(53,231,255,.12);
+    }
+    .brand-name { font-size:12px; color:var(--cyan); letter-spacing:2.4px; font-weight:800; }
+    .brand-sub { color:var(--muted); font-size:12px; margin-top:4px; }
+    .online {
+      border:1px solid rgba(58,255,184,.45); color:#63ffc1; border-radius:99px;
+      padding:8px 12px; font-size:11px; letter-spacing:1px; background:rgba(24,180,120,.08);
+    }
+    .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#55ffc0; margin-right:7px; box-shadow:0 0 10px #55ffc0; }
+    .hero { text-align:center; padding:48px 12px 32px; }
+    .eyebrow { color:var(--cyan); font-size:11px; letter-spacing:4px; font-weight:800; }
+    h1 { margin:13px 0 10px; font-size:clamp(30px, 6vw, 54px); line-height:1.08; letter-spacing:1px; text-shadow:0 0 24px rgba(53,231,255,.32); }
+    .hero p { margin:0 auto; max-width:620px; color:var(--muted); line-height:1.6; font-size:14px; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:18px 0; }
+    .section-head h2 { font-size:13px; letter-spacing:2px; color:#dceaff; margin:0; }
+    .section-head span { color:#718ba9; font-size:11px; letter-spacing:1px; }
+    .grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; padding-bottom:30px; }
+    .card {
+      position:relative; overflow:hidden; min-height:245px; padding:25px 23px 22px;
+      border:1px solid var(--line); border-radius:18px;
+      background:linear-gradient(145deg, rgba(19,39,70,.96), rgba(9,17,34,.97));
+      box-shadow:0 12px 35px rgba(0,0,0,.22);
+      transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+    .card::before {
+      content:""; position:absolute; width:180px; height:180px; right:-85px; top:-95px;
+      border-radius:50%; background:var(--glow, rgba(53,231,255,.2)); filter:blur(38px); opacity:.7;
+    }
+    .card:hover { transform:translateY(-7px); border-color:rgba(53,231,255,.85); box-shadow:0 15px 35px rgba(0,190,255,.14), 0 0 22px rgba(53,231,255,.1); }
+    .card-icon {
+      position:relative; width:59px; height:59px; display:grid; place-items:center; border-radius:16px;
+      font-size:29px; border:1px solid rgba(53,231,255,.42); background:rgba(53,231,255,.09);
+      box-shadow:inset 0 0 18px rgba(53,231,255,.08), 0 0 18px rgba(53,231,255,.08);
+    }
+    .card h3 { position:relative; margin:19px 0 7px; font-size:20px; }
+    .card p { position:relative; color:var(--muted); font-size:13px; line-height:1.55; min-height:40px; margin:0 0 18px; }
+    .action {
+      position:relative; display:flex; width:100%; justify-content:center; align-items:center; gap:9px;
+      border:1px solid var(--cyan); border-radius:10px; padding:13px 14px;
+      color:var(--cyan); background:linear-gradient(90deg, rgba(12,44,70,.95), rgba(14,29,57,.95));
+      font-weight:800; font-size:11px; letter-spacing:1.3px; cursor:pointer; overflow:hidden;
+      transition:color .22s ease, background .22s ease, transform .22s ease, box-shadow .22s ease;
+    }
+    .action::before {
+      content:""; position:absolute; top:0; left:-120%; width:80%; height:100%;
+      background:linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent);
+      transform:skewX(-20deg); transition:left .55s ease;
+    }
+    .action:hover { color:#06101d; background:var(--cyan); box-shadow:0 0 20px rgba(53,231,255,.55); transform:scale(1.025); }
+    .action:hover::before { left:140%; }
+    .action:active { transform:scale(.97); }
+    .action:focus-visible { outline:3px solid white; outline-offset:3px; }
+    .statusbar {
+      display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+      padding:15px 18px; margin:0 0 28px; border:1px solid rgba(150,180,220,.16);
+      border-radius:13px; background:rgba(8,17,34,.7); color:#91a8c5; font-size:11px;
+    }
+    .statusbar strong { color:#dceaff; font-weight:700; }
+    footer { text-align:center; padding:20px 10px 30px; color:#657d9c; font-size:11px; letter-spacing:.7px; border-top:1px solid rgba(53,231,255,.13); }
+    .toast {
+      position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px);
+      background:#10243e; border:1px solid var(--cyan); color:#eafaff; padding:12px 17px;
+      border-radius:10px; box-shadow:0 0 24px rgba(53,231,255,.22); opacity:0; pointer-events:none;
+      transition:.25s; font-size:13px; z-index:5; width:max-content; max-width:calc(100% - 30px); text-align:center;
+    }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:620px) {
+      .shell { width:calc(100% - 24px); }
+      .hero { padding:38px 5px 25px; }
+      .grid { grid-template-columns:1fr; gap:14px; }
+      .card { min-height:0; padding:21px; }
+      .card p { min-height:0; }
+      .section-head span { display:none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell topline">
+      <div class="brand">
+        <div class="logo">CVD</div>
+        <div>
+          <div class="brand-name">INNOLUX • ENGINEERING</div>
+          <div class="brand-sub">CVD PM Team Management Portal</div>
+        </div>
+      </div>
+      <div class="online"><span class="dot"></span>SYSTEM ONLINE</div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">◆ ENGINEERING COMMAND CENTER ◆</div>
+      <h1>CVD PM TEAM</h1>
+      <p>Maintenance Operations Portal<br>Choose a module to access team records and maintenance information.</p>
+    </section>
+
+    <div class="section-head">
+      <h2>▸ SELECT A MODULE</h2>
+      <span>MISSION CONTROL / MAIN MENU</span>
+    </div>
+
+    <section class="grid" aria-label="CVD PM Team dashboard modules">
+      <article class="card" style="--glow:rgba(53,231,255,.30)">
+        <div class="card-icon" aria-hidden="true">🛠️</div>
+        <h3>Daily PM</h3>
+        <p>Access daily preventive maintenance checklists and work records.</p>
+        <button class="action" type="button" onclick="openModule('Daily PM')">▶ OPEN MODULE</button>
+      </article>
+
+      <article class="card" style="--glow:rgba(57,139,255,.32)">
+        <div class="card-icon" aria-hidden="true">🔧</div>
+        <h3>Piping</h3>
+        <p>Access clean piping inspection records and maintenance information.</p>
+        <button class="action" type="button" onclick="openModule('Piping')">▶ OPEN MODULE</button>
+      </article>
+
+      <article class="card" style="--glow:rgba(166,107,255,.32)">
+        <div class="card-icon" aria-hidden="true">⚙️</div>
+        <h3>Parts Use</h3>
+        <p>Review spare parts consumption, usage history, and records.</p>
+        <button class="action" type="button" onclick="openModule('Parts Use')">▶ OPEN MODULE</button>
+      </article>
+
+      <article class="card" style="--glow:rgba(53,231,255,.24)">
+        <div class="card-icon" aria-hidden="true">📊</div>
+        <h3>PM Summary</h3>
+        <p>View preventive maintenance summaries and team progress reports.</p>
+        <button class="action" type="button" onclick="openModule('PM Summary')">▶ VIEW SUMMARY</button>
+      </article>
+    </section>
+
+    <section class="statusbar">
+      <span><strong>TEAM:</strong> CVD PM Engineering</span>
+      <span><strong>PORTAL:</strong> Main Dashboard</span>
+      <span><strong>VERSION:</strong> 1.0</span>
+    </section>
+  </main>
+
+  <footer>INNOLUX CVD PM TEAM • MAINTENANCE MANAGEMENT SYSTEM</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /*
+      ADD YOUR PAGE LINKS BELOW.
+      Example:
+      "Daily PM": "https://your-daily-pm-page-url",
+    */
+    const moduleLinks = {
+      "Daily PM": "",
+      "Piping": "",
+      "Parts Use": "",
+      "PM Summary": ""
+    };
+
+    function openModule(name) {
+      const url = (moduleLinks[name] || "").trim();
+      if (url) {
+        window.location.href = url;
+        return;
+      }
+
+      const toast = document.getElementById("toast");
+      toast.textContent = name + " selected — add its page URL in moduleLinks to activate this button.";
+      toast.classList.add("show");
+      window.clearTimeout(window.toastTimer);
+      window.toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+  </script>
+</body>
+</html>
